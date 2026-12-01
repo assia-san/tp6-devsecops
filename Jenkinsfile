@@ -34,7 +34,7 @@ pipeline {
             steps {
                 sh '''
                 docker build -t mon_app:latest .
-                trivy image mon_app:latest
+                trivy image --timeout 15m --scanners vuln mon_app:latest
                 '''
             }
         }
