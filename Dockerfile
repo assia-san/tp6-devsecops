@@ -1,5 +1,5 @@
 FROM python:3.10
 WORKDIR /app
 COPY . /app
-RUN pip install flask
-CMD ["python", "src/app.py"]
+COPY wheels /tmp/wheels
+RUN pip install --no-index --find-links=/tmp/wheels flask
